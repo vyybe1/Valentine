@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Valentine 💙</title>
+
+<!-- Google Font: Cherry Bomb One -->
+<link href="https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Cherry Bomb One', cursive;
+    background: linear-gradient(135deg, #73C2FB, #A8E6E1);
+    overflow: hidden;
+    text-align: center;
+}
+
+.container {
+    background: white;
+    padding: 50px;
+    border-radius: 30px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    position: relative;
+    width: 420px;
+    height: 350px;
+}
+
+h1 {
+    font-size: 42px;
+    color: #3A7CA5;
+    margin-bottom: 40px;
+}
+
+.buttons {
+    position: relative;
+    height: 170px;
+}
+
+button {
+    padding: 14px 28px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 600;
+    z-index: 10;
+    font-family: 'Cherry Bomb One', cursive;
+}
+
+#yesBtn {
+    background-color: #73C2FB;
+    color: white;
+    transition: transform 0.3s ease;
+}
+
+#noBtn {
+    background-color: #A8E6E1;
+    color: #3A7CA5;
+    position: fixed; /* position relative to viewport now */
+    pointer-events: none;
+}
+
+#message {
+    position: absolute;
+    top: 65%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 28px;
+    color: #3A7CA5;
+    text-align: center;
+    max-width: 90%;
+    line-height: 1.4;
+    opacity: 0;
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+/* Floating hearts */
+.heart {
+    position: fixed;
+    bottom: -20px;
+    font-size: 20px;
+    animation: floatUp 6s linear infinite;
+    opacity: 0.7;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(0); opacity: 0.8; }
+    to { transform: translateY(-110vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Baby will you be my valentine? 💙</h1>
+    <div class="buttons">
+        <button id="yesBtn">Yes 💕</button>
+        <button id="noBtn">No 😢</button>
+    </div>
+    <div id="message"></div>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const message = document.getElementById("message");
+
+let yesScale = 1;
+
+// Random target position for No button
+let targetX = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+let targetY = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+
+// Current position
+let noX = targetX;
+let noY = targetY;
+
+// Animate No button smoothly around the screen
+function animateNoButton() {
+    // Move toward target
+    noX += (targetX - noX) * 0.05;
+    noY += (targetY - noY) * 0.05;
+
+    noBtn.style.left = noX + "px";
+    noBtn.style.top = noY + "px";
+
+    // If close to target, pick new random target
+    if (Math.abs(noX - targetX) < 5 && Math.abs(noY - targetY) < 5) {
+        targetX = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+        targetY = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+    }
+
+    requestAnimationFrame(animateNoButton);
+}
+animateNoButton();
+
+// Slowly grow Yes button
+setInterval(() => {
+    yesScale += 0.05;
+    yesBtn.style.transform = `scale(${yesScale})`;
+}, 1000);
+
+// Confetti
+function launchConfetti() {
+    for (let i = 0; i < 100; i++) {
+        const confetti = document.createElement("div");
+        confetti.innerHTML = "💙";
+        confetti.style.position = "fixed";
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.top = "-20px";
+        confetti.style.fontSize = (15 + Math.random()*20) + "px";
+        confetti.style.animation = `floatUp ${4 + Math.random()*3}s linear forwards`;
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 6000);
+    }
+}
+
+// Floating hearts
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💙";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+    heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}
+setInterval(createHeart, 500);
+
+// Yes click
+yesBtn.addEventListener("click", function() {
+    message.innerHTML = "VAMOSSS!! 💙 I Love You SO MUCH Gorgeous!";
+    message.style.opacity = 1;
+    message.style.transform = "translate(-50%, -50%) scale(1.1)";
+    yesBtn.style.display = "none";
+    noBtn.style.display = "none";
+    launchConfetti();
+});
+</script>
+
+</body>
+</html>
